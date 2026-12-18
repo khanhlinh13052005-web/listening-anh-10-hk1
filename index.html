@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Nghe Tiếng Anh 10 (Unit 1 – Unit 5) - Audio SGK</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --warn-bg: #fef9c3;
+      --warn-border: #facc15;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; }
+    .brand p { font-size: 0.88rem; opacity: 0.9; }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .st-input {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 0.86rem;
+      width: 150px;
+    }
+    .st-input::placeholder { color: rgba(255,255,255,0.75); }
+    .progress-pill {
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Level 1: Unit Tabs */
+    .unit-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .unit-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 0 16px;
+      overflow-x: auto;
+    }
+    .unit-tab {
+      padding: 13px 16px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .unit-tab:hover { color: var(--primary); }
+    .unit-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+    .unit-header { margin-bottom: 16px; }
+    .unit-header h2 { font-size: 1.3rem; color: var(--primary-dark); }
+
+    /* Level 2: Sub-tabs */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sub-tab {
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .done-badge {
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Vocab Flashcards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .v-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-word { font-size: 1.18rem; font-weight: 800; color: var(--primary); }
+    .v-pos { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .v-ipa { font-size: 0.9rem; color: #0369a1; margin-top: 2px; }
+    .v-meaning { font-weight: 700; font-size: 0.94rem; }
+    .v-speak {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v-speak:hover { background: var(--primary); color: #fff; }
+    .v-colloc {
+      background: #eff6ff;
+      border-left: 3.5px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex {
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .v-ex-vi { color: var(--muted); font-size: 0.81rem; margin-top: 2px; }
+
+    /* Sticky Audio Player */
+    .sticky-player {
+      position: sticky;
+      top: 52px;
+      z-index: 80;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .player-title { font-weight: 700; color: var(--primary-dark); font-size: 0.98rem; }
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+      outline: none;
+    }
+    .audio-ok {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .audio-err {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #854d0e;
+    }
+    .manual-pick-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .transcript-box {
+      display: none;
+      margin-top: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+    .transcript-box.show { display: block; }
+    .transcript-box p { margin-bottom: 8px; }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; padding: 11px 26px; font-size: 0.96rem; }
+    .btn-success:hover { background: #15803d; }
+    .speed-sel {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .task-title { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .task-inst { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+    .q-item.correct { background: var(--success-bg); border-color: var(--success); }
+    .q-item.incorrect { background: var(--error-bg); border-color: var(--error); }
+    .q-text { font-weight: 600; font-size: 0.94rem; margin-bottom: 9px; }
+    .tf-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mc-col { display: flex; flex-direction: column; gap: 7px; }
+    label.opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    label.opt:hover { border-color: var(--primary); }
+
+    .gap-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      line-height: 2.1;
+      font-size: 0.96rem;
+    }
+    .gap-input {
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #fff;
+      padding: 2px 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      width: 150px;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+    }
+    .gap-input:focus { outline: none; background: var(--primary-light); }
+    .gap-input.correct { border-color: var(--success); background: var(--success-bg); color: #14532d; }
+    .gap-input.incorrect { border-color: var(--error); background: var(--error-bg); color: #7f1d1d; }
+    .inline-ans { font-size: 0.84rem; font-weight: 700; margin-left: 4px; }
+
+    .feedback {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(0,0,0,0.12);
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { color: #14532d; }
+    .feedback.bad { color: #991b1b; }
+
+    .result-banner {
+      display: none;
+      margin-top: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .result-banner.show { display: block; }
+    .res-score { font-size: 1.9rem; font-weight: 800; color: #4ade80; margin: 4px 0; }
+
+    @media (max-width: 900px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .vocab-grid { grid-template-columns: 1fr; }
+      .st-input { width: 100%; }
+      .gap-input { width: 125px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎧 LUYỆN NGHE TIẾNG ANH 10 (UNIT 1 – UNIT 5)</h1>
+        <p>Audio SGK chuẩn (tự động dò đường dẫn) • Từ vựng & IPA • Lưu tiến độ</p>
+      </div>
+      <div class="header-right">
+        <input type="text" id="studentName" class="st-input" placeholder="Họ và tên..." oninput="saveProfile()" />
+        <input type="text" id="studentClass" class="st-input" style="width:100px;" placeholder="Lớp..." oninput="saveProfile()" />
+        <div class="progress-pill" id="progressPill">Đã làm: 0 / 10 bài</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEVEL 1: UNIT TABS -->
+  <nav class="unit-nav">
+    <div class="unit-nav-inner" id="unitNav"></div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="unit-header">
+      <h2 id="unitTitle"></h2>
+    </div>
+
+    <!-- LEVEL 2: SUB-TABS -->
+    <div class="sub-nav" id="subNav"></div>
+
+    <!-- DYNAMIC CONTENT AREA -->
+    <div id="contentArea"></div>
+  </main>
+
+<script>
+  const UNITS = [{"id": "u1", "label": "Unit 1", "topic": "Family Life", "vocab": [{"word": "homemaker", "pos": "(n)", "ipa": "/ˈhəʊmˌmeɪ.kər/", "meaning": "người nội trợ", "colloc": "full-time homemaker (người nội trợ toàn thời gian)", "exEn": "Mum is the <strong>homemaker</strong>, so she does the chores.", "exVi": "Mẹ mình là người nội trợ nên mẹ làm các việc nhà."}, {"word": "breadwinner", "pos": "(n)", "ipa": "/ˈbredˌwɪn.ər/", "meaning": "người trụ cột (kiếm tiền nuôi gia đình)", "colloc": "main breadwinner (trụ cột chính trong gia đình)", "exEn": "My dad is the <strong>breadwinner</strong>; he earns money for the family.", "exVi": "Bố mình là trụ cột gia đình; bố kiếm tiền nuôi cả nhà."}, {"word": "heavy lifting", "pos": "(n phr)", "ipa": "/ˌhev.i ˈlɪf.tɪŋ/", "meaning": "mang vác vật nặng", "colloc": "do the heavy lifting (làm việc nặng nhọc)", "exEn": "Dad cleans the house and does the <strong>heavy lifting</strong>.", "exVi": "Bố mình dọn dẹp nhà cửa và làm các việc nặng nhọc."}, {"word": "laundry", "pos": "(n)", "ipa": "/ˈlɔːn.dri/", "meaning": "việc giặt giũ, quần áo cần giặt", "colloc": "do the laundry (giặt quần áo)", "exEn": "My sister does the <strong>laundry</strong>, and I do the washing-up.", "exVi": "Chị mình giặt quần áo, còn mình rửa bát."}, {"word": "cheer up", "pos": "(phr v)", "ipa": "/tʃɪər ʌp/", "meaning": "động viên, làm cho vui lên", "colloc": "cheer sb up (động viên ai đó)", "exEn": "My parents always listen to me and <strong>cheer me up</strong> whenever I have difficulties.", "exVi": "Bố mẹ luôn lắng nghe và động viên mình mỗi khi mình gặp khó khăn."}, {"word": "family routine", "pos": "(n phr)", "ipa": "/ˈfæm.əl.i ruːˈtiːn/", "meaning": "thói quen, nề nếp sinh hoạt gia đình", "colloc": "create family routines (tạo nề nếp sinh hoạt gia đình)", "exEn": "My parents have created some <strong>family routines</strong> so we can spend time together.", "exVi": "Bố mẹ mình đã tạo ra một số thói quen gia đình để cả nhà có thể dành thời gian bên nhau."}], "audios": [{"id": "u1_1", "title": "Audio 1: Dividing Household Chores (Nam & Minh)", "transcript": ["<strong>Nam:</strong> Hello, Minh.", "<strong>Minh:</strong> Hi, Nam. How are you? I'm going to play football at our school stadium with a few friends this evening. Are you free to join us?", "<strong>Nam:</strong> I'd love to, but I'm afraid I can't. I'm preparing dinner.", "<strong>Minh:</strong> Really? Doesn't your mum cook?", "<strong>Nam:</strong> Oh, yes. My mum usually does the cooking, but she's working late today.", "<strong>Minh:</strong> How about your sister, Lan? Does she help with the housework?", "<strong>Nam:</strong> Yes. She often helps with the cooking. But she can't help today. She's studying for her exams.", "<strong>Minh:</strong> I see. I never do the cooking. It's my mother's job.", "<strong>Nam:</strong> Really? So how do you divide the household chores in your family?", "<strong>Minh:</strong> Mum is the homemaker, so she does the chores. My dad is the breadwinner, he earns money. And we, the kids, study.", "<strong>Nam:</strong> Well, in my family, we divide the housework equally - Mum usually cooks and shops for groceries; Dad cleans the house and does the heavy lifting.", "<strong>Minh:</strong> What about you and your sister?", "<strong>Nam:</strong> My sister does the laundry. I do the washing-up and put out the rubbish. We also help with the cooking when our mum is busy.", "<strong>Minh:</strong> That sounds fair! Anyway, I have to go now. See you later.", "<strong>Nam:</strong> Bye. Have fun."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the conversation between Nam and Minh. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Nam can join Minh to play football at the school stadium this evening.", "ans": "F", "exp": "Sai: Nam không đi được vì đang chuẩn bị bữa tối ('I'm afraid I can't. I'm preparing dinner.')."}, {"q": "2. Nam's sister, Lan, cannot help with the cooking today because she is studying for her exams.", "ans": "T", "exp": "Đúng: 'But she can't help today. She's studying for her exams.'"}, {"q": "3. In Minh's family, his mother is the homemaker and his father is the breadwinner.", "ans": "T", "exp": "Đúng: 'Mum is the homemaker, so she does the chores. My dad is the breadwinner, he earns money.'"}, {"q": "4. Nam's father does the laundry and shops for groceries.", "ans": "F", "exp": "Sai: Mẹ mua thực phẩm, chị gái giặt đồ, còn bố dọn nhà và làm việc nặng ('Dad cleans the house and does the heavy lifting.')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "Nam's mum usually cooks, but she is working {0} today. In Nam's family, they divide the housework {1}. Nam's sister does the {2}, while Nam does the washing-up and puts out the {3}.", "blanks": [{"valid": ["late"], "label": "late"}, {"valid": ["equally"], "label": "equally"}, {"valid": ["laundry"], "label": "laundry"}, {"valid": ["rubbish"], "label": "rubbish"}]}]}, {"id": "u1_2", "title": "Audio 2: Talk Show 'Family Life' (Le Minh Hieu)", "transcript": ["<strong>Host:</strong> Welcome to our talk show. Tonight our topic is 'Family Life' and our guest speaker is Le Minh Hieu. Hieu is a twelfth-grader. He's just won a gold medal at the International Physics Olympiad. He'll tell us about his family life and how his family has helped him achieve success in his studies.", "<strong>Hieu:</strong> Good evening. Well, I live with my parents and my brother. And I must say that all my achievements are the result of their support.", "<strong>Host:</strong> Do your parents help you with your studies?", "<strong>Hieu:</strong> My parents are farmers. They know little about physics. But they believe in me. They always listen to me and cheer me up whenever I have difficulties.", "<strong>Host:</strong> So they encourage you to try harder?", "<strong>Hieu:</strong> That's right. Their love and trust give me strength to carry on.", "<strong>Host:</strong> How about your brother?", "<strong>Hieu:</strong> My brother is my best friend. He shares his happy and sad moments with me, and is always there for me when I need help.", "<strong>Host:</strong> You're so lucky to have a supportive family. Do you spend a lot of time together?", "<strong>Hieu:</strong> Yes. My parents have created some family routines so that every week we can spend some time together although we're all very busy.", "<strong>Host:</strong> Family routines? Can you tell us more about that?", "<strong>Hieu:</strong> Well, family routines are..."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the talk show and choose the best answer (A, B, C, or D).", "items": [{"q": "1. What prize has Le Minh Hieu recently won?", "opts": ["A. A gold medal at the International Maths Olympiad", "B. A gold medal at the International Physics Olympiad", "C. A silver medal at the National Physics Competition", "D. A scholarship to study abroad"], "ans": 1, "exp": "Đáp án B: 'He's just won a gold medal at the International Physics Olympiad.'"}, {"q": "2. What do Hieu's parents do for a living?", "opts": ["A. They are physics teachers.", "B. They are doctors.", "C. They are farmers.", "D. They are engineers."], "ans": 2, "exp": "Đáp án C: 'My parents are farmers. They know little about physics.'"}, {"q": "3. How does Hieu describe his brother?", "opts": ["A. His strict tutor", "B. His best friend", "C. His classmate", "D. His competitor"], "ans": 1, "exp": "Đáp án B: 'My brother is my best friend. He shares his happy and sad moments with me...'"}, {"q": "4. Why have Hieu's parents created some family routines?", "opts": ["A. To help Hieu study physics faster", "B. To divide household chores", "C. So they can spend time together every week despite being busy", "D. To save money"], "ans": 2, "exp": "Đáp án C: 'so that every week we can spend some time together although we're all very busy'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Hieu is a {0} who believes all his achievements come from his family's {1}. Although his parents know little about physics, their love and {2} give him strength to carry on. Every week, the family spends time together thanks to their {3}.", "blanks": [{"valid": ["twelfth-grader", "twelfth grader", "12th-grader", "12th grader"], "label": "twelfth-grader"}, {"valid": ["support"], "label": "support"}, {"valid": ["trust"], "label": "trust"}, {"valid": ["family routines", "routines"], "label": "family routines"}]}]}]}, {"id": "u2", "label": "Unit 2", "topic": "Humans and the Environment", "vocab": [{"word": "adopt", "pos": "(v)", "ipa": "/əˈdɒpt/", "meaning": "áp dụng, theo đuổi (một lối sống/thói quen)", "colloc": "adopt a greener lifestyle (theo đuổi lối sống xanh hơn)", "exEn": "Its aim is to encourage people to <strong>adopt</strong> a greener lifestyle.", "exVi": "Mục tiêu của câu lạc bộ là khuyến khích mọi người theo đuổi lối sống xanh hơn."}, {"word": "awareness", "pos": "(n)", "ipa": "/əˈweə.nəs/", "meaning": "nhận thức", "colloc": "raise awareness of sth (nâng cao nhận thức về...)", "exEn": "We'll organise more activities to raise local people's <strong>awareness</strong> of environmental issues.", "exVi": "Chúng mình sẽ tổ chức thêm nhiều hoạt động để nâng cao nhận thức của người dân địa phương về các vấn đề môi trường."}, {"word": "carbon footprint", "pos": "(n phr)", "ipa": "/ˌkɑː.bən ˈfʊt.prɪnt/", "meaning": "dấu chân carbon (lượng khí thải carbon)", "colloc": "reduce one's carbon footprint (giảm lượng khí thải carbon)", "exEn": "I'm keen to reduce my <strong>carbon footprint</strong>, but I don't know what to do.", "exVi": "Mình rất muốn giảm lượng khí thải carbon của bản thân nhưng chưa biết phải làm gì."}, {"word": "responsible for", "pos": "(adj phr)", "ipa": "/rɪˈspɒn.sə.bəl fɔːr/", "meaning": "chịu trách nhiệm về", "colloc": "be responsible for doing sth (chịu trách nhiệm làm gì)", "exEn": "The Clean-up Team will be <strong>responsible for</strong> cleaning the central park.", "exVi": "Đội Dọn dẹp sẽ chịu trách nhiệm làm sạch công viên trung tâm."}, {"word": "sort", "pos": "(v)", "ipa": "/sɔːt/", "meaning": "phân loại", "colloc": "sort used items (phân loại đồ cũ)", "exEn": "They will have to <strong>sort</strong> and put them into the correct bags.", "exVi": "Họ sẽ phải phân loại và bỏ chúng vào đúng các túi."}, {"word": "summarise", "pos": "(v)", "ipa": "/ˈsʌm.ə.raɪz/", "meaning": "tóm tắt, tổng kết", "colloc": "summarise the results (tổng kết kết quả) • summary (n)", "exEn": "They will write a report which will <strong>summarise</strong> the results of the event.", "exVi": "Họ sẽ viết một bản báo cáo tóm tắt kết quả của sự kiện."}], "audios": [{"id": "u2_1", "title": "Audio 1: Go Green Club (Mike & Nam)", "transcript": ["<strong>Mike:</strong> What are you going to do this weekend, Nam?", "<strong>Nam:</strong> I'm going to attend the first meeting of my school's Go Green Club.", "<strong>Mike:</strong> Really? Can you tell me about the club, please?", "<strong>Nam:</strong> Well, it was set up by the Youth Union in my school. Its aim is to improve our environment and encourage people to adopt a greener lifestyle.", "<strong>Mike:</strong> Sounds interesting. What's the first thing you are going to do?", "<strong>Nam:</strong> We're going to clean up the school right after the ceremony.", "<strong>Mike:</strong> Do you have any other planned events?", "<strong>Nam:</strong> Not yet, but I think we'll organise more activities to raise local people's awareness of environmental issues.", "<strong>Mike:</strong> I'm keen to reduce my carbon footprint, but I don't know what to do. Can I join the club?", "<strong>Nam:</strong> Sure. The club welcomes all students in the area. I hope we'll be able to do a lot to protect our environment.", "<strong>Mike:</strong> Great. Can you please give me the time and place of the club meeting?", "<strong>Nam:</strong> OK. I'll text them to you. See you then."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the conversation between Mike and Nam. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. The Go Green Club was set up by the Youth Union in Nam's school.", "ans": "T", "exp": "Đúng: 'it was set up by the Youth Union in my school.'"}, {"q": "2. The club's first activity is to plant trees in the local park.", "ans": "F", "exp": "Sai: Hoạt động đầu tiên là dọn dẹp trường học ngay sau buổi lễ ('clean up the school right after the ceremony')."}, {"q": "3. Only students from Nam's school are allowed to join the Go Green Club.", "ans": "F", "exp": "Sai: Câu lạc bộ chào đón tất cả học sinh trong khu vực ('welcomes all students in the area')."}, {"q": "4. Nam promises to text Mike the time and place of the club meeting.", "ans": "T", "exp": "Đúng: 'OK. I'll text them to you.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "The Go Green Club aims to improve the environment and encourage a greener {0}. They plan to organise activities to raise local people's {1} of environmental issues. Mike wants to join because he is keen to reduce his {2}, and Nam will {3} him the meeting details.", "blanks": [{"valid": ["lifestyle"], "label": "lifestyle"}, {"valid": ["awareness"], "label": "awareness"}, {"valid": ["carbon footprint"], "label": "carbon footprint"}, {"valid": ["text"], "label": "text"}]}]}, {"id": "u2_2", "title": "Audio 2: Go Green Weekend Event", "transcript": ["<strong>Speaker:</strong> Welcome to our club meeting. As you know, we are organising a Go Green Weekend event next Sunday. Before presenting the event schedule, let me briefly tell you about the teams and activities. There will be three teams. Each team will take care of one specific task.", "The Clean-up Team will be responsible for cleaning the central park in our town. They will pick up rubbish, bottles, plastic bags, anything that's lying around. They will also water small trees and flowers in the park.", "The Donation Team will collect used items from local people. Then they will have to sort and put them into the correct bags. This will make delivery much easier and will also help reach the people who need these items quickly.", "The Media Team will be responsible for reporting on the event. They will take photos of the activities during the event and post them on the club's website. They will also write a report which will summarise the results of the event and make suggestions for other club activities in the future."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the announcement about the Go Green Weekend event and choose the correct answer.", "items": [{"q": "1. When will the Go Green Weekend event take place?", "opts": ["A. This Saturday", "B. Next Sunday", "C. Next Friday", "D. Next Monday"], "ans": 1, "exp": "Đáp án B: 'we are organising a Go Green Weekend event next Sunday.'"}, {"q": "2. Besides picking up rubbish, what will the Clean-up Team do?", "opts": ["A. Paint the park benches", "B. Collect used items", "C. Water small trees and flowers", "D. Take photos"], "ans": 2, "exp": "Đáp án C: 'They will also water small trees and flowers in the park.'"}, {"q": "3. Why does the Donation Team need to sort used items into correct bags?", "opts": ["A. To sell them online", "B. To make delivery easier and reach people in need quickly", "C. To recycle plastic bags", "D. To display them at school"], "ans": 1, "exp": "Đáp án B: 'This will make delivery much easier and will also help reach the people who need these items quickly.'"}, {"q": "4. Where will the Media Team post photos of the event?", "opts": ["A. On the club's website", "B. In the local newspaper", "C. On the school noticeboard", "D. On television"], "ans": 0, "exp": "Đáp án A: 'post them on the club's website'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and fill in each blank with NO MORE THAN TWO WORDS.", "text": "There will be {0} teams for the event. The Clean-up Team will clean the {1} in town, picking up rubbish, bottles, and {2}. Meanwhile, the Media Team will write a {3} to summarise the results and suggest future activities.", "blanks": [{"valid": ["three", "3"], "label": "three"}, {"valid": ["central park"], "label": "central park"}, {"valid": ["plastic bags"], "label": "plastic bags"}, {"valid": ["report"], "label": "report"}]}]}]}, {"id": "u3", "label": "Unit 3", "topic": "Music", "vocab": [{"word": "talented", "pos": "(adj)", "ipa": "/ˈtæl.ən.tɪd/", "meaning": "tài năng", "colloc": "a talented artist/musician (nghệ sĩ tài năng) • talent (n)", "exEn": "He's a <strong>talented</strong> artist who can write music and play many musical instruments.", "exVi": "Anh ấy là một nghệ sĩ tài năng có thể sáng tác nhạc và chơi nhiều nhạc cụ."}, {"word": "musical instrument", "pos": "(n phr)", "ipa": "/ˌmjuː.zɪ.kəl ˈɪn.strə.mənt/", "meaning": "nhạc cụ", "colloc": "play a musical instrument (chơi nhạc cụ)", "exEn": "He learnt to play four <strong>musical instruments</strong> by himself.", "exVi": "Anh ấy tự học chơi bốn loại nhạc cụ."}, {"word": "upload", "pos": "(v)", "ipa": "/ʌpˈləʊd/", "meaning": "tải lên (mạng xã hội, internet)", "colloc": "upload videos on social media (đăng tải video lên mạng xã hội)", "exEn": "His mother started to <strong>upload</strong> his cover song videos on social media.", "exVi": "Mẹ anh ấy bắt đầu đăng tải các video hát cover của anh lên mạng xã hội."}, {"word": "free of charge", "pos": "(adv/adj phr)", "ipa": "/ˌfriː əv ˈtʃɑːdʒ/", "meaning": "miễn phí", "colloc": "be free of charge (hoàn toàn miễn phí)", "exEn": "Last year the festival was on the beach and it was <strong>free of charge</strong>.", "exVi": "Năm ngoái lễ hội được tổ chức trên bãi biển và hoàn toàn miễn phí."}, {"word": "overcrowding", "pos": "(n)", "ipa": "/ˌəʊ.vəˈkraʊ.dɪŋ/", "meaning": "tình trạng quá tải, quá đông người", "colloc": "have problems with overcrowding (gặp vấn đề quá tải)", "exEn": "We didn't know it would be so popular and we had problems with <strong>overcrowding</strong>.", "exVi": "Chúng tôi không ngờ nó lại nổi tiếng đến vậy nên đã gặp vấn đề quá tải."}, {"word": "in advance", "pos": "(adv phr)", "ipa": "/ɪn ədˈvɑːns/", "meaning": "trước (về thời gian)", "colloc": "sell/book tickets in advance (bán/đặt vé trước)", "exEn": "This year we have sold the tickets <strong>in advance</strong> so we know how many people are coming.", "exVi": "Năm nay chúng tôi đã bán vé trước để biết có bao nhiêu người sẽ đến."}], "audios": [{"id": "u3_1", "title": "Audio 1: A Famous Pop Singer (Mai & Ann)", "transcript": ["<strong>Mai:</strong> That pop singer looks great, Ann!", "<strong>Ann:</strong> Yeah. He's a popular teen idol around the world now.", "<strong>Mai:</strong> Really? You must be a fan of his!", "<strong>Ann:</strong> Yep, I really love his music. He's a talented artist who can write music and play many musical instruments. He has received several awards such as Grammy, Billboard Music and Teen Choice Awards.", "<strong>Mai:</strong> Wow! Did he go to a music school?", "<strong>Ann:</strong> No, he didn't, but he learnt to play the piano, drums, guitar, and trumpet by himself. When he was a teenager, he performed at the local theatre in his home town during the tourist season.", "<strong>Mai:</strong> How did he become famous?", "<strong>Ann:</strong> Well, when he was 12, his mother started to upload his cover song videos on social media, and the videos made him an online star within a couple of months.", "<strong>Mai:</strong> Sounds amazing!", "<strong>Ann:</strong> And his videos have reached more than two billion total views. Many fans say that his beautiful songs have helped bring more love into their lives."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to Mai and Ann talking about a pop singer. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. The pop singer attended a famous music school to learn the piano and guitar.", "ans": "F", "exp": "Sai: Anh ấy không học trường nhạc mà tự học ('No, he didn't, but he learnt to play... by himself.')."}, {"q": "2. He has won major awards including Grammy, Billboard Music, and Teen Choice Awards.", "ans": "T", "exp": "Đúng: 'He has received several awards such as Grammy, Billboard Music and Teen Choice Awards.'"}, {"q": "3. His father uploaded his cover song videos on social media when he was 12.", "ans": "F", "exp": "Sai: Mẹ anh ấy là người đăng tải video ('his mother started to upload his cover song videos')."}, {"q": "4. His videos have achieved over two billion total views.", "ans": "T", "exp": "Đúng: 'his videos have reached more than two billion total views.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the profile with NO MORE THAN TWO WORDS.", "text": "The singer is a popular {0} who taught himself to play the piano, drums, guitar, and {1}. As a teenager, he performed at the local {2} during the tourist season. His mother's videos on {3} turned him into an online star within a couple of months.", "blanks": [{"valid": ["teen idol"], "label": "teen idol"}, {"valid": ["trumpet"], "label": "trumpet"}, {"valid": ["theatre", "theater"], "label": "theatre"}, {"valid": ["social media"], "label": "social media"}]}]}, {"id": "u3_2", "title": "Audio 2: International Youth Music Festival (Tam & Jack)", "transcript": ["<strong>Tam:</strong> Hi, this is Tam at the site of the second International Youth Music Festival. There are just two days to go before the festival opens on Sunday. As you can hear in the background it's very busy here. I'm with Jack, one of the festival organisers. So, Jack, how's it all going?", "<strong>Jack:</strong> Hi, we're very busy. We're still setting up the main stage and there's still a lot to do, but we want to get it ready by tomorrow so that the bands can start to practise.", "<strong>Tam:</strong> I heard that there are some changes to the festival this year. Can you tell us about them?", "<strong>Jack:</strong> Well, last year the festival was on the beach and it was free of charge. We didn't know it would be so popular and we had problems with overcrowding. This year we have sold the tickets in advance so that we know how many people are coming. What's more important, we've decided to move the festival to this country park.", "<strong>Tam:</strong> Why the country park? Isn't it a bit too far from the town centre?", "<strong>Jack:</strong> Yeah, that's why we've chosen it. This location is better for everybody because..."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the interview between Tam and Jack and choose the correct answer.", "items": [{"q": "1. When will the second International Youth Music Festival open?", "opts": ["A. On Friday", "B. On Saturday", "C. On Sunday", "D. Next week"], "ans": 2, "exp": "Đáp án C: 'There are just two days to go before the festival opens on Sunday.'"}, {"q": "2. Why do the organisers want the main stage ready by tomorrow?", "opts": ["A. So the audience can enter early", "B. So the bands can start to practise", "C. Because of bad weather", "D. To take promotional photos"], "ans": 1, "exp": "Đáp án B: 'we want to get it ready by tomorrow so that the bands can start to practise.'"}, {"q": "3. What problem did the festival face last year?", "opts": ["A. Heavy rain on the beach", "B. Not enough bands", "C. Overcrowding", "D. High ticket prices"], "ans": 2, "exp": "Đáp án C: 'we had problems with overcrowding'."}, {"q": "4. Where is this year's festival being held?", "opts": ["A. On the beach", "B. In the town centre", "C. At a school stadium", "D. In a country park"], "ans": 3, "exp": "Đáp án D: 'we've decided to move the festival to this country park.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Jack is one of the festival {0}. They are still setting up the {1}. Unlike last year when the event on the beach was {2}, this year organisers have sold tickets {3} to control the crowd size.", "blanks": [{"valid": ["organisers", "organizers"], "label": "organisers"}, {"valid": ["main stage"], "label": "main stage"}, {"valid": ["free", "free of charge"], "label": "free of charge"}, {"valid": ["in advance"], "label": "in advance"}]}]}]}, {"id": "u4", "label": "Unit 4", "topic": "For a Better Community", "vocab": [{"word": "boost", "pos": "(v)", "ipa": "/buːst/", "meaning": "thúc đẩy, tăng cường", "colloc": "boost our confidence (tăng sự tự tin)", "exEn": "Community service can also <strong>boost</strong> our confidence and help us learn useful skills.", "exVi": "Hoạt động cộng đồng cũng có thể tăng sự tự tin và giúp chúng ta học nhiều kỹ năng hữu ích."}, {"word": "orphanage", "pos": "(n)", "ipa": "/ˈɔː.fən.ɪdʒ/", "meaning": "trại trẻ mồ côi", "colloc": "volunteer at an orphanage (làm tình nguyện ở trại trẻ mồ côi)", "exEn": "You can clean up the park once a week or volunteer at an <strong>orphanage</strong>.", "exVi": "Cậu có thể dọn dẹp công viên mỗi tuần một lần hoặc làm tình nguyện tại trại trẻ mồ côi."}, {"word": "non-profit", "pos": "(adj)", "ipa": "/ˌnɒnˈprɒf.ɪt/", "meaning": "phi lợi nhuận", "colloc": "a non-profit organisation (tổ chức phi lợi nhuận)", "exEn": "We are a <strong>non-profit</strong> organisation that supports local people and communities.", "exVi": "Chúng tôi là một tổ chức phi lợi nhuận hỗ trợ người dân và cộng đồng địa phương."}, {"word": "generous", "pos": "(adj)", "ipa": "/ˈdʒen.ər.əs/", "meaning": "hào phóng, rộng lượng", "colloc": "generous donations (những khoản quyên góp hào phóng)", "exEn": "Thanks to many <strong>generous</strong> donations, we are building houses for poor people.", "exVi": "Nhờ nhiều khoản quyên góp hào phóng, chúng tôi đang xây nhà cho người nghèo."}, {"word": "job training", "pos": "(n phr)", "ipa": "/dʒɒb ˈtreɪ.nɪŋ/", "meaning": "đào tạo nghề", "colloc": "organise job training courses (tổ chức các khóa đào tạo nghề)", "exEn": "We are organising <strong>job training</strong> courses for teenagers.", "exVi": "Chúng tôi đang tổ chức các khóa đào tạo nghề cho thanh thiếu niên."}, {"word": "application letter", "pos": "(n phr)", "ipa": "/ˌæp.lɪˈkeɪ.ʃən ˈlet.ər/", "meaning": "thư xin việc / thư đăng ký", "colloc": "send an application letter (gửi thư đăng ký)", "exEn": "Remember to also send your <strong>application letter</strong> to us no later than 1st January.", "exVi": "Hãy nhớ gửi kèm thư đăng ký cho chúng tôi muộn nhất là ngày 1 tháng 1."}], "audios": [{"id": "u4_1", "title": "Audio 1: Volunteering at the Community Centre (Kim & Tam)", "transcript": ["<strong>Kim:</strong> Hi, Tam. I went to your house at 9 am, but you weren't there.", "<strong>Tam:</strong> Oh, when you came, I was working as a volunteer at our local centre for community development.", "<strong>Kim:</strong> Ah, I see. How did you become a volunteer there?", "<strong>Tam:</strong> Just by chance. Last summer, while I was visiting the centre, I saw an advertisement for volunteers. I applied and my application was successful.", "<strong>Kim:</strong> I also want to be a volunteer. I find community work very interesting.", "<strong>Tam:</strong> I agree. Community service not only benefits the local area, but can also boost our confidence and help us learn many useful skills.", "<strong>Kim:</strong> What are the regular activities organised by the centre?", "<strong>Tam:</strong> Oh, there are endless opportunities for getting involved. For example, you can join a local environmental group to clean up the park once a week or volunteer at an orphanage.", "<strong>Kim:</strong> Sounds good. How can I apply?", "<strong>Tam:</strong> I'll email you the form. You just fill it in and send it in.", "<strong>Kim:</strong> Thanks so much. I'm so excited about volunteering at the centre.", "<strong>Tam:</strong> No problem. Good luck. Hope your application is successful and you enjoy the work."], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the conversation between Kim and Tam and choose the correct answer.", "items": [{"q": "1. Where was Tam when Kim went to his house at 9 am?", "opts": ["A. At school", "B. At the local park", "C. At the local centre for community development", "D. At an orphanage"], "ans": 2, "exp": "Đáp án C: 'I was working as a volunteer at our local centre for community development.'"}, {"q": "2. How did Tam become a volunteer at the centre?", "opts": ["A. His friend invited him.", "B. He saw an advertisement while visiting the centre last summer.", "C. His school required him to join.", "D. He read about it in a newspaper."], "ans": 1, "exp": "Đáp án B: 'Last summer, while I was visiting the centre, I saw an advertisement for volunteers.'"}, {"q": "3. What regular activities does Tam mention?", "opts": ["A. Cleaning up the park and volunteering at an orphanage", "B. Teaching English and planting trees", "C. Collecting old clothes and cooking", "D. Organising concerts"], "ans": 0, "exp": "Đáp án A: 'clean up the park once a week or volunteer at an orphanage'."}, {"q": "4. How will Kim get the application form?", "opts": ["A. She will go to the centre.", "B. Tam will email it to her.", "C. She will download it.", "D. Tam will bring it to her house."], "ans": 1, "exp": "Đáp án B: 'I'll email you the form. You just fill it in and send it in.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Tam started volunteering {0} after seeing an advertisement. According to Tam, community service boosts volunteers' {1} and teaches them useful skills. Volunteers can join a local {2} to clean up the park once a week or work at an {3}.", "blanks": [{"valid": ["last summer"], "label": "last summer"}, {"valid": ["confidence"], "label": "confidence"}, {"valid": ["environmental group"], "label": "environmental group"}, {"valid": ["orphanage"], "label": "orphanage"}]}]}, {"id": "u4_2", "title": "Audio 2: Volunteer Recruitment Announcement", "transcript": ["<strong>Announcer:</strong> This is a public announcement by the City Centre for Community Development. We are a non-profit organisation that supports local people and communities.", "Thanks to many generous donations, we are building houses for poor people, organising job training courses for teenagers, helping lonely old people, and creating facilities, such as children's playgrounds in the local area.", "To continue working on our projects, we need more volunteers. We are looking for teenagers who are interested in community development work and have a couple of hours to spare at weekends. Once chosen, you will become a member of our local and national community development network. You will also be trained by our experienced volunteers.", "If you are interested in helping the community and want to meet teenagers with similar interests, please fill in the online application form. Remember to also send your application letter to us no later than 1st January. Don't miss this exciting opportunity. We look forward to hearing from you."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to the public announcement and decide whether the statements are True (T) or False (F).", "items": [{"q": "1. The City Centre for Community Development is a profit-making organisation.", "ans": "F", "exp": "Sai: Đây là tổ chức phi lợi nhuận ('a non-profit organisation')."}, {"q": "2. They use donations to build houses for the poor and organise job training courses for teenagers.", "ans": "T", "exp": "Đúng: 'building houses for poor people, organising job training courses for teenagers'."}, {"q": "3. They are looking for teenagers who have some free time at weekends.", "ans": "T", "exp": "Đúng: 'teenagers who are interested in community development work and have a couple of hours to spare at weekends'."}, {"q": "4. Applicants must send their application letters after 1st January.", "ans": "F", "exp": "Sai: Phải gửi muộn nhất là ngày 1/1 ('no later than 1st January')."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the notes with NO MORE THAN TWO WORDS.", "text": "The organisation is funded by generous {0} and creates local facilities such as children's {1}. Selected volunteers will be trained by {2}. To apply, fill in the online form and send an {3} by 1st January.", "blanks": [{"valid": ["donations"], "label": "donations"}, {"valid": ["playgrounds"], "label": "playgrounds"}, {"valid": ["experienced volunteers"], "label": "experienced volunteers"}, {"valid": ["application letter"], "label": "application letter"}]}]}]}, {"id": "u5", "label": "Unit 5", "topic": "Inventions", "vocab": [{"word": "educational app", "pos": "(n phr)", "ipa": "/ˌedʒ.ʊˈkeɪ.ʃən.əl æp/", "meaning": "ứng dụng giáo dục / học tập", "colloc": "learn with educational apps (học qua các ứng dụng giáo dục)", "exEn": "It's actually a lot of fun to learn with <strong>educational apps</strong> on smartphones.", "exVi": "Thực ra học với các ứng dụng giáo dục trên điện thoại thông minh rất thú vị."}, {"word": "convenient", "pos": "(adj)", "ipa": "/kənˈviː.ni.ənt/", "meaning": "tiện lợi", "colloc": "convenient for learners (tiện lợi cho người học) • convenience (n)", "exEn": "It's also very <strong>convenient</strong> for learners to use them.", "exVi": "Người học sử dụng chúng cũng rất tiện lợi."}, {"word": "valuable", "pos": "(adj)", "ipa": "/ˈvæl.ju.ə.bəl/", "meaning": "có giá trị, quý giá", "colloc": "valuable inventions (những phát minh giá trị)", "exEn": "There have been so many <strong>valuable</strong> inventions.", "exVi": "Đã có biết bao phát minh đầy giá trị."}, {"word": "stain", "pos": "(n)", "ipa": "/steɪn/", "meaning": "vết bẩn", "colloc": "remove dirty stains (loại bỏ các vết bẩn)", "exEn": "Press the Extra clean button if you want to remove dirty <strong>stains</strong>.", "exVi": "Nhấn nút Extra clean nếu bà muốn loại bỏ các vết bẩn cứng đầu."}, {"word": "overheat", "pos": "(v)", "ipa": "/ˌəʊ.vəˈhiːt/", "meaning": "quá nóng (máy móc)", "colloc": "overheat and break down (bị quá nhiệt và hỏng)", "exEn": "Don't use it for more than an hour, or it will <strong>overheat</strong> and break down.", "exVi": "Đừng dùng nó quá một tiếng đồng hồ, nếu không máy sẽ bị quá nhiệt và hỏng."}, {"word": "charge", "pos": "(v)", "ipa": "/tʃɑːdʒ/", "meaning": "sạc pin", "colloc": "charge a device (sạc thiết bị) • charger (n): cục sạc", "exEn": "You'll need to <strong>charge</strong> your RoboVacuum for five hours before you can use it.", "exVi": "Bà sẽ cần sạc RoboVacuum trong 5 tiếng trước khi có thể sử dụng."}], "audios": [{"id": "u5_1", "title": "Audio 1: Choosing a Device for Studies (Phong & Dad)", "transcript": ["<strong>Phong:</strong> Dad, I've saved some money since Tet holiday. I think I'll buy something new for my studies.", "<strong>Dad:</strong> Good idea, Phong. What do you want to buy?", "<strong>Phong:</strong> I'm not sure. It's hard to choose between a smartphone and a laptop. They're both useful and I've wanted either of them for a long time. What do you think, Dad?", "<strong>Dad:</strong> Perhaps a laptop is a better choice. Since laptops were invented, they've allowed us to study better and work faster. They've completely changed our lives in the last 20 years.", "<strong>Phong:</strong> That's true, Dad. But smartphones have also improved the way we work and study.", "<strong>Dad:</strong> Really? I didn't know smartphones were suitable for learning.", "<strong>Phong:</strong> Well, it's actually a lot of fun to learn with educational apps. It's also very convenient for learners to use them. Some of my classmates love using them on their smartphones. The apps allow them to communicate and learn at the same time.", "<strong>Dad:</strong> I didn't know that! There have been so many valuable inventions. Hmm... Perhaps you should ask your teacher. She may be able to help you decide."], "tasks": [{"type": "tf", "title": "Task 1: True or False", "inst": "Listen to Phong and his dad. Decide whether the statements are True (T) or False (F).", "items": [{"q": "1. Phong has saved money since last summer to buy a new device.", "ans": "F", "exp": "Sai: Phong tiết kiệm tiền từ dịp Tết ('saved some money since Tet holiday')."}, {"q": "2. Phong's dad thinks a laptop is a better choice because it helps people study better and work faster.", "ans": "T", "exp": "Đúng: 'Perhaps a laptop is a better choice. Since laptops were invented, they've allowed us to study better and work faster.'"}, {"q": "3. Phong's dad already knew that smartphones were great for learning.", "ans": "F", "exp": "Sai: Bố Phong không biết điều đó ('I didn't know smartphones were suitable for learning.')."}, {"q": "4. Phong's dad suggests asking Phong's teacher for advice.", "ans": "T", "exp": "Đúng: 'Perhaps you should ask your teacher. She may be able to help you decide.'"}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the summary with NO MORE THAN TWO WORDS.", "text": "Phong finds it hard to choose between a {0} and a laptop. His dad says laptops have completely changed lives in the last {1} years. However, Phong explains that learning with {2} apps is fun and convenient, allowing classmates to {3} and learn at the same time.", "blanks": [{"valid": ["smartphone"], "label": "smartphone"}, {"valid": ["20", "twenty"], "label": "20"}, {"valid": ["educational"], "label": "educational"}, {"valid": ["communicate"], "label": "communicate"}]}]}, {"id": "u5_2", "title": "Audio 2: RoboVacuum Instructions (Salesman & Woman)", "transcript": ["<strong>Salesman:</strong> Good morning, madam. Can I help you?", "<strong>Woman:</strong> Yes, please. What is this device?", "<strong>Salesman:</strong> Well, that is the most helpful invention in the world: The RoboVacuum - a vacuum cleaner!", "<strong>Woman:</strong> Thanks, but we already have a vacuum cleaner at home.", "<strong>Salesman:</strong> Well, it's not just any vacuum cleaner you've seen before. It's a smart robot and can do many things. Why don't you try this? First, place the vacuum cleaner on the floor.", "<strong>Woman:</strong> Like this?", "<strong>Salesman:</strong> Yes. Second, press the Clean button on the left if you want RoboVacuum to clean the whole room. Or you can press the Extra clean button on the right if you want to remove dirty stains.", "<strong>Woman:</strong> What about this button under the name RoboVacuum?", "<strong>Salesman:</strong> It's the Start button. Press it to start or stop the device. Try it!", "<strong>Woman:</strong> Wow. Amazing!", "<strong>Salesman:</strong> Using RoboVacuum is a wonderful way to clean your house, but avoid using it on wet floors, or it won't run.", "<strong>Woman:</strong> I see.", "<strong>Salesman:</strong> Don't use it for more than an hour either, or it will overheat and break down.", "<strong>Woman:</strong> OK.", "<strong>Salesman:</strong> Finally, you'll need to charge your RoboVacuum for five hours before you can use it.", "<strong>Woman:</strong> Five hours?", "<strong>Salesman:</strong> Yes, and RoboVacuum will become your best helper in your house!"], "tasks": [{"type": "mc", "title": "Task 1: Multiple Choice", "inst": "Listen to the salesman introducing RoboVacuum and choose the correct answer.", "items": [{"q": "1. Which button should you press to remove dirty stains?", "opts": ["A. The Clean button on the left", "B. The Extra clean button on the right", "C. The Start button", "D. The Power button"], "ans": 1, "exp": "Đáp án B: 'press the Extra clean button on the right if you want to remove dirty stains'."}, {"q": "2. Where is the Start button located?", "opts": ["A. On the left", "B. On the right", "C. Under the name RoboVacuum", "D. On the bottom of the robot"], "ans": 2, "exp": "Đáp án C: 'What about this button under the name RoboVacuum? - It's the Start button.'"}, {"q": "3. What happens if you use RoboVacuum for more than an hour?", "opts": ["A. It will clean faster.", "B. It will stop automatically.", "C. It will overheat and break down.", "D. It will make a loud noise."], "ans": 2, "exp": "Đáp án C: 'Don't use it for more than an hour either, or it will overheat and break down.'"}, {"q": "4. How long do you need to charge RoboVacuum before using it?", "opts": ["A. For one hour", "B. For two hours", "C. For three hours", "D. For five hours"], "ans": 3, "exp": "Đáp án D: 'charge your RoboVacuum for five hours before you can use it'."}]}, {"type": "gap", "title": "Task 2: Gap-Filling", "inst": "Listen again and complete the user guide with NO MORE THAN TWO WORDS.", "text": "First, place the RoboVacuum on the {0}. Press the {1} button on the left to clean the whole room, or press the Start button to start or stop the device. Avoid using it on {2} floors, and remember to {3} it for five hours before use.", "blanks": [{"valid": ["floor"], "label": "floor"}, {"valid": ["clean"], "label": "Clean"}, {"valid": ["wet"], "label": "wet"}, {"valid": ["charge"], "label": "charge"}]}]}]}];
+
+  let currentUnitIdx = 0;
+  let currentSubTab = "vocab";
+  let progress = JSON.parse(localStorage.getItem("e10_listening_progress") || "{}");
+
+  // Smart audio path auto-detection state
+  let audioCandidates = [];
+  let candidateIdx = 0;
+
+  document.getElementById("studentName").value = localStorage.getItem("e10_st_name") || "";
+  document.getElementById("studentClass").value = localStorage.getItem("e10_st_class") || "";
+
+  function saveProfile() {
+    localStorage.setItem("e10_st_name", document.getElementById("studentName").value);
+    localStorage.setItem("e10_st_class", document.getElementById("studentClass").value);
+  }
+
+  function updateProgressUI() {
+    const doneCount = Object.keys(progress).length;
+    document.getElementById("progressPill").textContent = `Đã làm: ${doneCount} / 10 bài`;
+  }
+
+  function renderUnitNav() {
+    document.getElementById("unitNav").innerHTML = UNITS.map((u, idx) => `
+      <button class="unit-tab ${idx === currentUnitIdx ? 'active' : ''}" onclick="selectUnit(${idx})">
+        ${u.label}: ${u.topic}
+      </button>
+    `).join("");
+  }
+
+  function renderSubNav() {
+    const u = UNITS[currentUnitIdx];
+    const a0Done = progress[u.audios[0].id] ? `<span class="done-badge">✓ ${progress[u.audios[0].id]}</span>` : "";
+    const a1Done = progress[u.audios[1].id] ? `<span class="done-badge">✓ ${progress[u.audios[1].id]}</span>` : "";
+    document.getElementById("subNav").innerHTML = `
+      <button class="sub-tab ${currentSubTab === 'vocab' ? 'active' : ''}" onclick="selectSubTab('vocab')">🗂 Từ vựng & IPA (${u.vocab.length})</button>
+      <button class="sub-tab ${currentSubTab === 'a0' ? 'active' : ''}" onclick="selectSubTab('a0')">🎧 Audio 1 ${a0Done}</button>
+      <button class="sub-tab ${currentSubTab === 'a1' ? 'active' : ''}" onclick="selectSubTab('a1')">🎧 Audio 2 ${a1Done}</button>
+    `;
+  }
+
+  function selectUnit(idx) {
+    currentUnitIdx = idx;
+    currentSubTab = "vocab";
+    renderAll();
+  }
+
+  function selectSubTab(tab) {
+    currentSubTab = tab;
+    renderAll();
+  }
+
+  function renderAll() {
+    const u = UNITS[currentUnitIdx];
+    document.getElementById("unitTitle").textContent = `${u.label}: ${u.topic}`;
+    renderUnitNav();
+    renderSubNav();
+    updateProgressUI();
+
+    if (currentSubTab === "vocab") {
+      renderVocab(u.vocab);
+    } else {
+      const aIdx = currentSubTab === "a0" ? 0 : 1;
+      renderAudioSection(u.audios[aIdx]);
+    }
+  }
+
+  // --- VOCABULARY ---
+  function renderVocab(vocabList) {
+    document.getElementById("contentArea").innerHTML = `
+      <div class="vocab-grid">
+        ${vocabList.map(v => `
+          <div class="v-card">
+            <div class="v-top">
+              <div>
+                <div class="v-word">${v.word} <span class="v-pos">${v.pos}</span></div>
+                <div class="v-ipa">${v.ipa}</div>
+              </div>
+              <button class="v-speak" title="Nghe phát âm" onclick="speakWord('${v.word.replace(/'/g, "\'")}')">🔊</button>
+            </div>
+            <div class="v-meaning">${v.meaning}</div>
+            <div class="v-colloc"><strong>Collocations:</strong> ${v.colloc}</div>
+            <div class="v-ex">
+              <div>${v.exEn}</div>
+              <div class="v-ex-vi">${v.exVi}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function speakWord(word) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  // --- SMART AUDIO LOADER ---
+  function initSmartAudio(audioId) {
+    audioCandidates = [
+      `audio/${audioId}.mp3`,
+      `Audio/${audioId}.mp3`,
+      `${audioId}.mp3`,
+      `audio/${audioId}.m4a`,
+      `Audio/${audioId}.m4a`,
+      `${audioId}.m4a`,
+      `audio/${audioId}.MP3`,
+      `Audio/${audioId}.MP3`,
+      `${audioId}.MP3`,
+      `audio/${audioId}.mp3.mp3`,
+      `Audio/${audioId}.mp3.mp3`,
+      `${audioId}.mp3.mp3`
+    ];
+    candidateIdx = 0;
+    const player = document.getElementById("mainAudio");
+    const okEl = document.getElementById("audioOk");
+    const errEl = document.getElementById("audioErr");
+
+    if (!player) return;
+
+    player.onloadedmetadata = () => {
+      errEl.style.display = "none";
+      okEl.style.display = "block";
+      const loadedSrc = player.dataset.manualName || audioCandidates[candidateIdx];
+      okEl.textContent = `✅ Đã nhận diện file âm thanh: ${loadedSrc}`;
+    };
+
+    player.onerror = () => {
+      candidateIdx++;
+      if (candidateIdx < audioCandidates.length) {
+        player.src = audioCandidates[candidateIdx];
+        player.load();
+      } else {
+        okEl.style.display = "none";
+        errEl.style.display = "block";
+      }
+    };
+
+    player.src = audioCandidates[0];
+    player.load();
+  }
+
+  function loadManualAudio(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const player = document.getElementById("mainAudio");
+    if (!player) return;
+    player.dataset.manualName = file.name;
+    player.src = URL.createObjectURL(file);
+    player.load();
+    player.play().catch(() => {});
+  }
+
+  // --- AUDIO SECTION ---
+  function renderAudioSection(audioObj) {
+    const tasksHtml = audioObj.tasks.map((task, tIdx) => {
+      if (task.type === "tf") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="tf-row">
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="T" /> True (T)</label>
+                  <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="F" /> False (F)</label>
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "mc") {
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            ${task.items.map((item, i) => `
+              <div class="q-item" id="box_t${tIdx}_q${i}">
+                <div class="q-text">${item.q}</div>
+                <div class="mc-col">
+                  ${item.opts.map((opt, oIdx) => `
+                    <label class="opt"><input type="radio" name="t${tIdx}_q${i}" value="${oIdx}" /> ${opt}</label>
+                  `).join("")}
+                </div>
+                <div class="feedback" id="fb_t${tIdx}_q${i}">${item.exp}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (task.type === "gap") {
+        let formatted = task.text;
+        task.blanks.forEach((b, bIdx) => {
+          formatted = formatted.replace(`{${bIdx}}`, `<strong>(${bIdx + 1})</strong> <input type="text" class="gap-input" id="gap_t${tIdx}_b${bIdx}" placeholder="1-2 từ" /><span class="inline-ans" id="ans_t${tIdx}_b${bIdx}"></span>`);
+        });
+        return `
+          <div class="task-card">
+            <div class="task-title">${task.title}</div>
+            <div class="task-inst">${task.inst}</div>
+            <div class="gap-box">${formatted}</div>
+          </div>
+        `;
+      }
+      return "";
+    }).join("");
+
+    document.getElementById("contentArea").innerHTML = `
+      <div class="sticky-player">
+        <div class="player-top">
+          <div class="player-title">🎧 ${audioObj.title}</div>
+          <div class="player-controls">
+            <button class="btn btn-outline" onclick="seekAudio(-5)">⏪ -5s</button>
+            <button class="btn btn-outline" onclick="seekAudio(5)">⏩ +5s</button>
+            <select class="speed-sel" id="audioSpeed" onchange="changeSpeed(this.value)">
+              <option value="0.75">0.75x (Chậm)</option>
+              <option value="1" selected>1.0x (Chuẩn)</option>
+              <option value="1.25">1.25x (Nhanh)</option>
+            </select>
+            <button class="btn btn-primary" onclick="toggleTranscript()">📄 Hiện/Ẩn Transcript</button>
+          </div>
+        </div>
+        <audio id="mainAudio" controls preload="metadata"></audio>
+        <div class="audio-ok" id="audioOk"></div>
+        <div class="audio-err" id="audioErr">
+          ⚠️ Không tự động tìm thấy file <strong>${audioObj.id}.mp3</strong> (đã thử tìm trong <code>audio/</code>, <code>Audio/</code> và cùng thư mục với <code>index.html</code>).
+          <div class="manual-pick-row">
+            <span>Thử chọn file nhạc trực tiếp từ máy để nghe kiểm tra:</span>
+            <input type="file" accept="audio/*" onchange="loadManualAudio(this)" />
+          </div>
+        </div>
+        <div class="transcript-box" id="transcriptBox">
+          ${audioObj.transcript.map(line => `<p>${line}</p>`).join("")}
+        </div>
+      </div>
+
+      ${tasksHtml}
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+        <button class="btn btn-success" onclick="gradeAudio('${audioObj.id}')">✅ Nộp bài & Xem điểm</button>
+        <button class="btn btn-outline" onclick="renderAll()">🔄 Làm lại bài này</button>
+      </div>
+
+      <div class="result-banner" id="audioResult">
+        <div id="resTitle" style="font-size:0.95rem; opacity:0.9;">KẾT QUẢ BÀI NGHE</div>
+        <div class="res-score" id="resScore">0 / 0</div>
+        <div id="resDetail" style="font-size:0.9rem; color:#cbd5e1;"></div>
+      </div>
+    `;
+
+    initSmartAudio(audioObj.id);
+  }
+
+  function seekAudio(sec) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.currentTime = Math.max(0, a.currentTime + sec);
+  }
+
+  function changeSpeed(val) {
+    const a = document.getElementById("mainAudio");
+    if (a) a.playbackRate = parseFloat(val);
+  }
+
+  function toggleTranscript() {
+    const box = document.getElementById("transcriptBox");
+    if (box) box.classList.toggle("show");
+  }
+
+  function normalize(s) {
+    return s.trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function gradeAudio(audioId) {
+    const u = UNITS[currentUnitIdx];
+    const audioObj = u.audios.find(a => a.id === audioId);
+    let total = 0;
+    let correct = 0;
+
+    audioObj.tasks.forEach((task, tIdx) => {
+      if (task.type === "tf" || task.type === "mc") {
+        task.items.forEach((item, i) => {
+          total++;
+          const box = document.getElementById(`box_t${tIdx}_q${i}`);
+          const fb = document.getElementById(`fb_t${tIdx}_q${i}`);
+          const sel = document.querySelector(`input[name="t${tIdx}_q${i}"]:checked`);
+          box.classList.remove("correct", "incorrect");
+          fb.classList.remove("ok", "bad");
+          fb.classList.add("show");
+
+          const isRight = sel && (task.type === "tf" ? sel.value === item.ans : parseInt(sel.value, 10) === item.ans);
+          if (isRight) {
+            correct++;
+            box.classList.add("correct");
+            fb.classList.add("ok");
+          } else {
+            box.classList.add("incorrect");
+            fb.classList.add("bad");
+          }
+        });
+      } else if (task.type === "gap") {
+        task.blanks.forEach((b, bIdx) => {
+          total++;
+          const inp = document.getElementById(`gap_t${tIdx}_b${bIdx}`);
+          const ansEl = document.getElementById(`ans_t${tIdx}_b${bIdx}`);
+          const val = normalize(inp.value);
+          inp.classList.remove("correct", "incorrect");
+          if (b.valid.includes(val)) {
+            correct++;
+            inp.classList.add("correct");
+            ansEl.textContent = "✓";
+            ansEl.style.color = "#16a34a";
+          } else {
+            inp.classList.add("incorrect");
+            ansEl.textContent = `(${b.label})`;
+            ansEl.style.color = "#dc2626";
+          }
+        });
+      }
+    });
+
+    const score10 = ((correct / total) * 10).toFixed(1);
+    progress[audioId] = `${score10}/10`;
+    localStorage.setItem("e10_listening_progress", JSON.stringify(progress));
+    renderSubNav();
+    updateProgressUI();
+
+    const name = document.getElementById("studentName").value.trim();
+    const cls = document.getElementById("studentClass").value.trim();
+    document.getElementById("resTitle").textContent = name ? `KẾT QUẢ CỦA: ${name.toUpperCase()} ${cls ? '(' + cls + ')' : ''}` : "KẾT QUẢ BÀI NGHE";
+    document.getElementById("resScore").textContent = `${score10} / 10 điểm`;
+    document.getElementById("resDetail").textContent = `Bạn trả lời đúng ${correct} / ${total} câu hỏi. Kết quả đã được lưu tự động!`;
+    const banner = document.getElementById("audioResult");
+    banner.classList.add("show");
+    banner.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
